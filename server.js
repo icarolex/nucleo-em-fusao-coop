@@ -219,30 +219,30 @@ function wireRulesText(protocol) {
     {
       count: 4,
       lines: [
-        `Mais de um fio ${p.a} + último dígito ímpar → corte o último ${p.a}.`,
-        `Último fio ${p.c} e nenhum ${p.a} → corte o 1º.`,
-        `Exatamente um fio ${p.b} → corte o 1º.`,
-        `Mais de um fio ${p.c} → corte o último.`,
-        `Senão → corte o 2º.`
+        `Mais de um fio ${p.a} + último dígito ímpar → corte o último fio ${p.a}.`,
+        `Último fio ${p.c} e nenhum ${p.a} → corte o fio 1.`,
+        `Exatamente um fio ${p.b} → corte o fio 1.`,
+        `Mais de um fio ${p.c} → corte o último fio.`,
+        `Senão → corte o fio 2.`
       ]
     },
     {
       count: 5,
       lines: [
-        `Último fio ${p.d} + último dígito ímpar → corte o 4º.`,
-        `Um fio ${p.a} e mais de um ${p.c} → corte o 1º.`,
-        `Nenhum fio ${p.d} → corte o 2º.`,
-        `Exatamente um fio ${p.c} → corte o 1º.`,
-        `Senão → corte o 2º.`
+        `Último fio ${p.d} + último dígito ímpar → corte o fio 4.`,
+        `Um fio ${p.a} e mais de um ${p.c} → corte o fio 1.`,
+        `Nenhum fio ${p.d} → corte o fio 2.`,
+        `Exatamente um fio ${p.c} → corte o fio 1.`,
+        `Senão → corte o fio 2.`
       ]
     },
     {
       count: 6,
       lines: [
-        `Nenhum fio ${p.c} + último dígito ímpar → corte o 3º.`,
-        `Um fio ${p.c} e mais de um ${p.e} → corte o 4º.`,
-        `Nenhum fio ${p.a} → corte o último.`,
-        `Senão → corte o 4º.`
+        `Nenhum fio ${p.c} + último dígito ímpar → corte o fio 3.`,
+        `Um fio ${p.c} e mais de um ${p.e} → corte o fio 4.`,
+        `Nenhum fio ${p.a} → corte o último fio.`,
+        `Senão → corte o fio 4.`
       ]
     }
   ];
