@@ -767,7 +767,8 @@ var NEEDY_CREATORS = {
 };
 function createMatch(difficulty, rng = Math.random, now = Date.now()) {
   const conf = DIFFICULTIES[difficulty];
-  const types = shuffle(rng, [...ALL_MODULES]).slice(0, conf.modules);
+  const pool = difficulty === "dificil" ? ALL_MODULES : ALL_MODULES.filter((t) => t !== "morse");
+  const types = shuffle(rng, [...pool]).slice(0, conf.modules);
   const letters = "ABCDEFGHJKMNPQRSTUVWXYZ";
   const serial = `${pick(rng, letters.split(""))}${pick(rng, letters.split(""))}${pick(rng, letters.split(""))}-${randInt(rng, 1000, 9999)}`;
   const needyTypes = shuffle(rng, [...ALL_NEEDY]).slice(0, NEEDY_COUNT[difficulty]);
