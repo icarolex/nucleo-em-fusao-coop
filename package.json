@@ -1,0 +1,17 @@
+{
+  "description": "Núcleo em Fusão: Robô Azul × Caçadora — servidor online standalone (salas com código de 5 letras, estado autoritativo, manual completo só pra caçadora, voz WebRTC) e link direto da sala em /entrar?codigo=.",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "nucleo-em-fusao-coop",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "sync": "sh scripts/sync-jogo.sh",
+    "test": "node test/online.js",
+    "test:link": "node test/link-direto.mjs",
+    "itch": "node scripts/gerar-itch.mjs"
+  },
+  "version": "1.0.0"
+}
