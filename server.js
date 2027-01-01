@@ -250,6 +250,8 @@ function wireRulesText(protocol) {
 var BUTTON_WORDS = ["DESARMAR", "SEGURAR", "SOLTAR", "RECARREGAR", "ATIVAR"];
 var BUTTON_COLORS = ["azul", "vermelho", "amarelo", "branco", "verde"];
 function buttonMode(mod, serial) {
+  if (mod.word === "RECARREGAR")
+    return "tap";
   const p = mod.protocol;
   const lastDigit = Number(serial.slice(-1));
   if (mod.color === p.c1 && mod.word === p.w1)
@@ -265,10 +267,11 @@ function buttonMode(mod, serial) {
 function buttonRulesText(mod) {
   const p = mod.protocol;
   return [
-    `Botão ${p.c1} + ${p.w1} → toque rápido.`,
-    `${p.w2} + último dígito par → toque rápido.`,
+    `RECARREGAR → aperte.`,
+    `Botão ${p.c1} + ${p.w1} → aperte.`,
+    `${p.w2} + último dígito par → aperte.`,
     `Botão ${p.c2} → segure.`,
-    `${p.w3} → toque rápido.`,
+    `${p.w3} → aperte.`,
     `Senão → segure.`,
     `Segurando: solte no número da faixa.`
   ];
@@ -345,7 +348,7 @@ function createWires(rng) {
   return { type: "fios", solved: false, wires, cutIndex: null, protocol: randInt(rng, 0, 2) };
 }
 function createButton(rng) {
-  const words = shuffle(rng, [...BUTTON_WORDS]);
+  const words = shuffle(rng, BUTTON_WORDS.filter((w) => w !== "RECARREGAR"));
   const colors = shuffle(rng, [...BUTTON_COLORS]);
   const protocol = {
     c1: colors[0],
@@ -909,7 +912,7 @@ function applyAct(match, moduleType, act, remainingMs, rng = Math.random, now = 
   } else if (mod.type === "botao" && act.kind === "release") {
     const mode = buttonMode(mod, match.serial);
     if (mode === "tap") {
-      result = act.heldMs < 450 ? "solved" : "strike";
+      result = "solved";
     } else if (act.heldMs < 450) {
       result = "strike";
     } else {
